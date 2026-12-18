@@ -1,16 +1,30 @@
-# React + Vite
+# 📝 미니 블로그 (My Mini Blog)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React (Vite), React Router, Supabase를 활용해 만든 미니 블로그 싱글 페이지 애플리케이션(SPA)입니다. 게시글 조회, 작성, 수정, 삭제(CRUD)와 제목 검색 기능을 제공합니다.
 
-Currently, two official plugins are available:
+## 주요 기능
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **홈 화면 (`/`)**: 블로그 진입 및 주요 메뉴 이동
+- **글 목록 & 검색 (`/posts`)**: Supabase `posts` 테이블의 게시글 조회 및 제목 기반 검색
+- **글 상세 (`/posts/:id`)**: 개별 게시글 내용 확인, 수정 화면 이동, 삭제
+- **글 작성 / 수정 (`/posts/new`, `/posts/:id/edit`)**: 새 글 등록 및 기존 글 내용 수정
+- **404 페이지**: 정의되지 않은 경로 접근 시 안내 및 홈 이동 제공
 
-## React Compiler
+## 기술 스택
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend**: React, Vite, React Router DOM
+- **Backend / DB**: Supabase (PostgreSQL, Table Editor, SQL Editor)
+- **개발 환경**: Node.js, PowerShell, VS Code
 
-## Expanding the Oxlint configuration
+## 프로젝트 구조
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```text
+my-mini-blog/
+├── src/
+│   ├── components/      # Layout, Input 등 재사용 컴포넌트
+│   ├── hooks/           # usePosts.js (게시글 조회/상태 관리 커스텀 훅)
+│   ├── lib/             # supabase.js (Supabase 클라이언트 설정)
+│   ├── pages/           # HomePage, PostListPage, PostDetailPage, PostFormPage, NotFoundPage
+│   └── App.jsx          # 라우팅 설정
+├── .env                 # Supabase URL 및 Key 환경변수
+└── package.json
